@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Banco local (WebAssembly) e driver do Postgres rodam como estão, sem empacotar
   serverExternalPackages: ['@electric-sql/pglite', 'pg'],
+  // Cloudflare Workers: o driver `pg` usa este pacote para abrir a conexão, e o Next não o inclui sozinho
+  outputFileTracingIncludes: { '/**': ['./node_modules/pg-cloudflare/**/*'] },
   experimental: {
     // Envio de fotos pelo painel (uma por vez, até 15 MB)
     serverActions: { bodySizeLimit: '16mb' },

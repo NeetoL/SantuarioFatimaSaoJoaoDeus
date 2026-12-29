@@ -287,3 +287,19 @@ Para testar como em produção (com a CSP completa): `npm run build && npm run s
 - Fluxo recomendado: abrir um *pull request* do ramo → a Vercel gera uma **pré-visualização** → conferir → juntar ao `main`
   (que publica em produção).
 - Os endereços antigos (`/sobre.html`, `/index.html`…) redirecionam para os novos (`/sobre`, `/`).
+
+## 12. Publicar no Cloudflare Workers
+
+O repositório já traz a configuração: `wrangler.jsonc`, `open-next.config.ts` e `.nvmrc`. Em **Workers > Settings > Build**:
+
+| Campo | Valor |
+|---|---|
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Variável de build e do Worker | `SITE_URL` = endereço público do site (usado no sitemap e nos metadados) |
+
+- O nome do Worker no painel precisa ser o mesmo `name` do `wrangler.jsonc`.
+- `npm run build` percebe que está no Cloudflare (`WORKERS_CI=1`) e gera o pacote com o OpenNext.
+- Sem `DATABASE_URL`, o site usa `src/mocks` e o painel de controle fica desligado.
+- **Painel ainda não preparado para o Cloudflare**: a conexão com o banco é compartilhada entre requisições
+  (`conexao.ts`) e as fotos são tratadas com `sharp`, que não roda em Workers. Adapte os dois antes de definir `DATABASE_URL`.

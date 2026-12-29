@@ -4,3 +4,5 @@ coverage
 public
 package-lock.json
 legado
+.open-next
+.wrangler

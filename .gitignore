@@ -25,3 +25,8 @@ npm-debug.log*
 
 # Banco local e fotos enviadas pelo painel (desenvolvimento)
 /.dados/
+
+# Cloudflare
+/.open-next/
+/.wrangler/
+.dev.vars*

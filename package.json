@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/compilar.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -17,13 +17,17 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "verificar": "npm run typecheck && npm run lint && npm run test && npm run build",
-    "painel:criar-admin": "tsx --conditions=react-server scripts/criar-admin.ts"
+    "painel:criar-admin": "tsx --conditions=react-server scripts/criar-admin.ts",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.5.15",
+    "@opennextjs/cloudflare": "1.21.2",
     "@vercel/blob": "2.8.2",
     "drizzle-orm": "0.45.4",
-    "next": "16.4.6",
+    "next": "16.5.3",
     "pg": "8.23.1",
     "qrcode": "1.5.4",
     "react": "19.3.1",
@@ -40,13 +44,14 @@
     "@types/react-dom": "19.3.0",
     "autoprefixer": "10.7.0",
     "eslint": "10.15.0",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "postcss": "8.5.33",
     "prettier": "3.10.1",
     "tailwindcss": "3.4.19",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
-    "vitest": "5.1.1"
+    "vitest": "5.1.1",
+    "wrangler": "4.177.0"
   },
   "overrides": {
     "@vercel/cli-config": {
